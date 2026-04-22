@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="futuristic-header">
+    <img src="pic/LOGO.png" alt="School Logo" class="logo">
+    <h1 class="futuristic-title">Registration</h1>
+  </header>
+  <nav class="futuristic-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="academics.html">Academics</a>
+    <a href="admissions.html">Admissions</a>
+    <a href="registration.html" class="active">Registration</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <section class="hero">
+    <h2>Join Our Community</h2>
+    <p>Register now to secure your spot at St. Aloysius SS Nabbingo.</p>
+    <button class="cta-button">Start Registration</button>
+  </section>
+  <section class="futuristic-section">
+    <h2>Register for Admission</h2>
+    <p>Fill out the form below to apply for admission to St. Aloysius SS Nabbingo. Ensure all fields are completed accurately.</p>
+    <form action="mailto:tretmax24@gmail.com" method="post" enctype="text/plain">
+      <label for="name">Student Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter full name" required>
+
+      <label for="email">Parent Email:</label>
+      <input type="email" id="email" name="email" placeholder="Enter parent email" required>
+
+      <label for="phone">Phone:</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter phone number" required>
+
+      <label for="class">Class Selection:</label>
+      <select id="class" name="class">
+        <option value="O Level">O Level</option>
+        <option value="A Level">A Level</option>
+        <option value="D.I.T">D.I.T</option>
+      </select>
+
+      <label for="school">Former School:</label>
+      <input type="text" id="school" name="school" placeholder="Enter former school">
+
+      <label for="message">Additional Information:</label>
+      <textarea id="message" name="message" rows="4" placeholder="Enter any additional information"></textarea>
+
+      <button type="submit" class="cta-button">Submit</button>
+    </form>
+  </section>
+  <footer class="futuristic-footer">
+    <p>© 2026 St. Aloysius SS Nabbingo. All rights reserved.</p>
+  </footer>
+</body>
+</html>

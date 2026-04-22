@@ -1,0 +1,324 @@
+/* style.css */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+header {
+  background: #003399;
+  color: #fff;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  background: #003399;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.5rem;
+  z-index: 1000;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+}
+
+nav a:hover {
+  background: #e60000;
+  border-radius: 5px;
+}
+
+/* Highlight active navbar link */
+nav a.active {
+  background: #ffcc00;
+  color: #003399;
+  font-weight: bold;
+}
+
+nav a:active {
+  background: #e60000;
+  color: #fff;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+button {
+  background: #e60000;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+button:hover {
+  background: #ffcc00;
+  color: #003399;
+}
+
+button:active {
+  background: #e60000;
+  color: #fff;
+}
+
+section {
+  padding: 2rem;
+}
+
+footer {
+  background: #003399;
+  color: #fff;
+  text-align: center;
+  padding: 1rem 0;
+  margin-top: 2rem;
+}
+
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+form input, form select, form textarea, form button {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+  border-color: #003399;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 51, 153, 0.5);
+}
+
+form button {
+  background: #003399;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+form button:hover {
+  background: #e60000;
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+}
+
+/* Futuristic Design Enhancements */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #e0e0e0;
+  font-family: 'Roboto', sans-serif;
+}
+
+.futuristic-header {
+  background: rgba(0, 0, 0, 0.8);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  padding: 1rem;
+  text-align: center;
+}
+
+.futuristic-header .logo {
+  height: 100px;
+}
+
+.futuristic-title {
+  font-size: 2.5rem;
+  color: #00d4ff;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+}
+
+.futuristic-nav {
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: space-around;
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.futuristic-nav a {
+  color: #00d4ff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  transition: color 0.3s, background 0.3s;
+}
+
+.futuristic-nav a:hover {
+  background: #00d4ff;
+  color: #000;
+  border-radius: 5px;
+}
+
+.futuristic-nav a.active {
+  background: #ffcc00;
+  color: #000;
+  border-radius: 5px;
+}
+
+.futuristic-section {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  margin: 2rem auto;
+  max-width: 800px;
+}
+
+.futuristic-section h2 {
+  color: #00d4ff;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.futuristic-section p {
+  line-height: 1.8;
+}
+
+.image-container img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.futuristic-footer {
+  background: rgba(0, 0, 0, 0.8);
+  color: #00d4ff;
+  text-align: center;
+  padding: 1rem;
+  border-top: 2px solid #00d4ff;
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  background: #00d4ff;
+  color: #000;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.cta-button:hover {
+  background: #ffcc00;
+  transform: scale(1.1);
+}
+
+/* Testimonials Section */
+.testimonials {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  margin: 2rem auto;
+  max-width: 800px;
+  text-align: center;
+}
+
+.testimonials h2 {
+  color: #00d4ff;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.testimonial {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-left: 4px solid #00d4ff;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  border-radius: 5px;
+}
+
+.testimonial span {
+  display: block;
+  margin-top: 0.5rem;
+  font-style: italic;
+  color: #ffcc00;
+}
