@@ -1,33 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Aloysius SSS Nabbingo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; }
+        
+        .navbar {
+            background: linear-gradient(135deg, #001f3f 0%, #003d66 100%);
+            padding: 15px 8%;
+            position: fixed;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 31, 63, 0.95);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 8%;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+        }
+        
+        .logo { 
+            color: white; 
+            font-size: 28px; 
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo:hover {
+            color: #00ccff;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 15px;
+            padding: 8px 0;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ccff, #0099cc);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::before { 
+            width: 100%; 
+        }
+        
+        .nav-links a:hover { 
+            color: #00ccff;
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a.active {
+            color: #00ccff;
+            border-bottom: 3px solid #00ccff;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        .hero {
+            margin-top: 80px;
+            height: 600px;
+            background: linear-gradient(135deg, rgba(0,31,63,0.85), rgba(0,100,150,0.85)), url('pic/0b29ecd9f8ec9ef565a92d7172d1c020.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0,204,255,0.1), transparent);
+            pointer-events: none;
+        }
+        .hero > div {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1s ease;
+        }
+        .hero h1 { 
+            font-size: 3.8rem; 
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+        .hero p { 
+            font-size: 1.6rem; 
+            color: #00ccff;
+            font-weight: 500;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 5%; }
+            .logo { font-size: 20px; }
+            .nav-links { 
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(0, 31, 63, 0.98);
+                padding: 20px;
+                gap: 15px;
+                border-bottom: 2px solid #00ccff;
+                z-index: 999;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a { 
+                font-size: 16px;
+                padding: 12px 10px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+            .hamburger { display: flex; }
+            .hero h1 { font-size: 2rem; font-weight: bold; }
+            .hero p { font-size: 1rem; }
+            .hero { height: 350px; margin-top: 60px; padding: 20px; }
+            .hero > div { padding: 0 10px; }
+        }
+    </style>
+    
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navbar = document.querySelector('.navbar');
+        let lastScrollTop = 0;
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                setActiveLink(link);
+            });
+        });
+        
+        function setActiveLink(element) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        window.addEventListener('load', () => {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                if (link.href.includes(currentPage)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
 </head>
 <body>
-  <header class="futuristic-header">
-    <img src="pic/LOGO.png" alt="School Logo" class="logo">
-    <h1 class="futuristic-title">St. Aloysius SS Nabbingo</h1>
-    <p class="futuristic-subtitle">"Knowledge is our Strength"</p>
-  </header>
-  <nav class="futuristic-nav">
-    <a href="index.html" class="active">Home</a>
-    <a href="about.html">About</a>
-    <a href="academics.html">Academics</a>
-    <a href="admissions.html">Admissions</a>
-    <a href="registration.html">Registration</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-  <section class="hero">
-    <h2>Welcome to St. Aloysius SS Nabbingo</h2>
-    <p>Empowering students with knowledge and skills for a brighter future.</p>
-    <button class="cta-button" onclick="location.href='registration.html'">Apply Now</button>
-  </section>
-  <footer class="futuristic-footer">
-    <p>© 2026 St. Aloysius SS Nabbingo. All rights reserved.</p>
-  </footer>
+
+    <nav class="navbar">
+        <div class="logo">St. Aloysius SSS</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="application.html">Apply</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>St. Aloysius Senior Secondary School</h1>
+            <p>Nabbingo • "Knowledge is our strength"</p>
+        </div>
+    </section>
+
 </body>
 </html>

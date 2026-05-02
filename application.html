@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form - St. Aloysius SSS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; }
+        
+        .navbar {
+            background: linear-gradient(135deg, #001f3f 0%, #003d66 100%);
+            padding: 15px 8%;
+            position: fixed;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 31, 63, 0.95);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 8%;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+        }
+        
+        .logo { 
+            color: white; 
+            font-size: 28px; 
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 15px;
+            padding: 8px 0;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ccff, #0099cc);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::before { 
+            width: 100%; 
+        }
+        
+        .nav-links a:hover { 
+            color: #00ccff;
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a.active {
+            color: #00ccff;
+            border-bottom: 3px solid #00ccff;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(0,31,63,0.9), rgba(0,100,150,0.9)), url('pic/0b29ecd9f8ec9ef565a92d7172d1c020.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 8%;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.3rem; color: #00ccff; }
+        
+        .content {
+            padding: 60px 8%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: #001f3f;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #00ccff;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .form-container {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+        }
+        
+        .form-section-title {
+            font-size: 1.5rem;
+            color: #001f3f;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #00ccff;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #001f3f;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .required {
+            color: #ff4444;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00ccff;
+            background: #f0fbff;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .radio-group label, .checkbox-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+        
+        .radio-group input, .checkbox-group input {
+            width: auto;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, #001f3f, #003d66);
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #003d66, #001f3f);
+            transform: scale(1.05);
+        }
+        
+        .btn-reset {
+            background: #ddd;
+            color: #001f3f;
+        }
+        
+        .btn-reset:hover {
+            background: #bbb;
+        }
+        
+        .info-box {
+            background: #e6f7ff;
+            border-left: 4px solid #00ccff;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .info-box h4 {
+            color: #001f3f;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: #001f3f;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+        
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 5%; }
+            .logo { font-size: 20px; }
+            .nav-links { 
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(0, 31, 63, 0.98);
+                padding: 20px;
+                gap: 15px;
+                border-bottom: 2px solid #00ccff;
+                z-index: 999;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a { 
+                font-size: 16px;
+                padding: 12px 10px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+            .hamburger { display: flex; }
+            .page-header { padding: 50px 5%; }
+            .page-header h1 { font-size: 1.8rem; font-weight: bold; }
+            .page-header p { font-size: 1rem; }
+            .content { padding: 20px 5%; }
+            .section-title { font-size: 1.5rem; }
+            .form-container { 
+                padding: 20px; 
+                background: #fff;
+            }
+            .form-section {
+                margin-bottom: 25px;
+            }
+            .form-section-title {
+                font-size: 1.2rem;
+                margin-bottom: 15px;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            .form-group label {
+                font-size: 0.95rem;
+                margin-bottom: 6px;
+            }
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 12px;
+                font-size: 16px;
+                min-height: 44px;
+            }
+            .form-row { 
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .radio-group, .checkbox-group {
+                gap: 15px;
+                flex-direction: column;
+            }
+            .radio-group label, .checkbox-group label {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .btn {
+                padding: 14px 20px;
+                font-size: 0.95rem;
+                min-height: 44px;
+                width: 100%;
+                touch-action: manipulation;
+            }
+            .info-box {
+                font-size: 0.9rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">St. Aloysius SSS</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="application.html">Apply</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <h1>Application Form</h1>
+        <p>Join St. Aloysius Senior Secondary School</p>
+    </section>
+
+    <section class="content">
+        <div class="info-box">
+            <h4>📋 Important Information</h4>
+            <p>Please fill in all fields marked with <span class="required">*</span> carefully. Double-check your information before submitting. You will receive a confirmation email at the address provided.</p>
+        </div>
+
+        <div class="form-container">
+            <form action="mailto:tretmax24@gmail.com" method="POST" enctype="text/plain">
+                
+                <!-- Student Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Student Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name <span class="required">*</span></label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" name="dob" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender">Gender <span class="required">*</span></label>
+                            <select id="gender" name="gender" required>
+                                <option>Select Gender</option>
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <!-- Academic Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Academic Information</h3>
+                    
+                    <div class="form-group">
+                        <label>Applying for <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="applyingFor" value="S1" required>
+                                Senior One (S1)
+                            </label>
+                            <label>
+                                <input type="radio" name="applyingFor" value="S3">
+                                Senior Three (S3)
+                            </label>
+                            <label>
+                                <input type="radio" name="applyingFor" value="S5">
+                                Senior Five (S5)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="previousSchool">Previous School <span class="required">*</span></label>
+                            <input type="text" id="previousSchool" name="previousSchool" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="yearCompleted">Year Completed <span class="required">*</span></label>
+                            <input type="number" id="yearCompleted" name="yearCompleted" min="2000" max="2026" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastExamScore">Last Exam Score/Grade <span class="required">*</span></label>
+                        <input type="text" id="lastExamScore" name="lastExamScore" placeholder="e.g., Grade 1, PLE Division" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Preferred Stream (for S3/S5) <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="stream" value="Science" required>
+                                Science
+                            </label>
+                            <label>
+                                <input type="radio" name="stream" value="Arts">
+                                Arts
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parent/Guardian Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Parent/Guardian Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guardianName">Guardian Name <span class="required">*</span></label>
+                            <input type="text" id="guardianName" name="guardianName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="relationship">Relationship <span class="required">*</span></label>
+                            <select id="relationship" name="relationship" required>
+                                <option>Select Relationship</option>
+                                <option>Parent</option>
+                                <option>Guardian</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guardianEmail">Guardian Email <span class="required">*</span></label>
+                            <input type="email" id="guardianEmail" name="guardianEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guardianPhone">Guardian Phone <span class="required">*</span></label>
+                            <input type="tel" id="guardianPhone" name="guardianPhone" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Additional Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="achievements">Achievements & Awards (Optional)</label>
+                        <textarea id="achievements" name="achievements" placeholder="List any academic or non-academic achievements..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="interests">Interests & Hobbies (Optional)</label>
+                        <textarea id="interests" name="interests" placeholder="Tell us about your interests and hobbies..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="statement">Personal Statement (Optional)</label>
+                        <textarea id="statement" name="statement" placeholder="Why do you want to join St. Aloysius SSS?"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="agreement" required>
+                            I confirm that all information provided is true and accurate <span class="required">*</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-submit">Submit Application</button>
+                    <button type="reset" class="btn btn-reset">Clear Form</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 St. Aloysius Senior Secondary School, Nabbingo. All rights reserved.</p>
+    </footer>
+
+    </body>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navbar = document.querySelector('.navbar');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                setActiveLink(link);
+            });
+        });
+        
+        function setActiveLink(element) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        window.addEventListener('load', () => {
+            const currentPage = window.location.pathname.split('/').pop() || 'application.html';
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                if (link.href.includes(currentPage)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>

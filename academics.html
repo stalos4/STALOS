@@ -1,55 +1,418 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Academics</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics - St. Aloysius SSS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; }
+        
+        .navbar {
+            background: linear-gradient(135deg, #001f3f 0%, #003d66 100%);
+            padding: 15px 8%;
+            position: fixed;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 31, 63, 0.95);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 8%;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+        }
+        
+        .logo { 
+            color: white; 
+            font-size: 28px; 
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 15px;
+            padding: 8px 0;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ccff, #0099cc);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::before { 
+            width: 100%; 
+        }
+        
+        .nav-links a:hover { 
+            color: #00ccff;
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a.active {
+            color: #00ccff;
+            border-bottom: 3px solid #00ccff;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(0,31,63,0.9), rgba(0,100,150,0.9)), url('pic/38d65e7256409140c3dda03597b83784.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 8%;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.3rem; color: #00ccff; }
+        
+        .content {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: #001f3f;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #00ccff;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .program-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 5px solid #00ccff;
+        }
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .program-card h3 {
+            color: #001f3f;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .program-card p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        
+        .subjects-section {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 60px;
+        }
+        
+        .subject-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .subject-item {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #00ccff;
+            font-weight: 500;
+            color: #001f3f;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .feature-box {
+            text-align: center;
+            padding: 20px;
+        }
+        .feature-box h4 {
+            color: #001f3f;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .feature-box p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        footer {
+            background: #001f3f;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 5%; }
+            .logo { font-size: 20px; }
+            .nav-links { 
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(0, 31, 63, 0.98);
+                padding: 20px;
+                gap: 15px;
+                border-bottom: 2px solid #00ccff;
+                z-index: 999;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a { 
+                font-size: 16px;
+                padding: 12px 10px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+            .hamburger { display: flex; }
+            .page-header { padding: 50px 5%; }
+            .page-header h1 { font-size: 1.8rem; font-weight: bold; }
+            .page-header p { font-size: 1rem; }
+            .content { padding: 30px 5%; }
+            .section-title { 
+                font-size: 1.5rem; 
+                margin-bottom: 20px;
+            }
+            .programs-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .program-card {
+                padding: 20px;
+            }
+            .program-card h3 {
+                font-size: 1.2rem;
+            }
+            .program-card p {
+                font-size: 0.95rem;
+            }
+            .subject-list {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .subject-item {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+            .subjects-section {
+                padding: 25px;
+            }
+            .features {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .feature-box {
+                padding: 15px;
+            }
+            .feature-box h4 {
+                font-size: 1.1rem;
+            }
+            .feature-box p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="futuristic-header">
-    <img src="pic/LOGO.png" alt="School Logo" class="logo">
-    <h1 class="futuristic-title">Academics</h1>
-  </header>
-  <nav class="futuristic-nav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="academics.html" class="active">Academics</a>
-    <a href="admissions.html">Admissions</a>
-    <a href="registration.html">Registration</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-  <section class="hero">
-    <h2>Welcome to Our Academic Programs</h2>
-    <p>Empowering students with knowledge and skills for a brighter future.</p>
-    <button class="cta-button">Learn More</button>
-  </section>
-  <section class="futuristic-section">
-    <h2>O & A Level</h2>
-    <p>We offer a comprehensive curriculum for both O and A Level students, focusing on Arts and Sciences.</p>
-    <div class="image-container">
-      <img src="pic/o level.png" alt="O & A Level Students">
-    </div>
-    <h2>D.I.T Program</h2>
-    <p>Our vocational training program ensures students graduate with practical skills for the job market.</p>
-    <div class="image-container">
-      <img src="pic/dit.png" alt="D.I.T Program">
-    </div>
-  </section>
-  <section class="testimonials">
-    <h2>What Our Students Say</h2>
-    <div class="testimonial">
-      <p>"The O & A Level program prepared me for university and beyond. The teachers are amazing!"</p>
-      <span>- Jane Doe</span>
-    </div>
-    <div class="testimonial">
-      <p>"The D.I.T program gave me the skills I needed to start my career in IT."</p>
-      <span>- John Smith</span>
-    </div>
-  </section>
-  <footer class="futuristic-footer">
-    <p>© 2026 St. Aloysius SS Nabbingo. All rights reserved.</p>
-  </footer>
-</body>
-</html>
+
+    <nav class="navbar">
+        <div class="logo">St. Aloysius SSS</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="application.html">Apply</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <h1>Academics</h1>
+        <p>Excellence in Education • Fostering Minds for Tomorrow</p>
+    </section>
+
+    <section class="content">
+        <h2 class="section-title">Our Programs</h2>
+        
+        <div class="programs-grid">
+            <div class="program-card">
+                <h3>Senior One & Two</h3>
+                <p>Foundation years focusing on core subjects and developing critical thinking skills. Students explore various disciplines to discover their interests and strengths.</p>
+            </div>
+            <div class="program-card">
+                <h3>Senior Three & Four</h3>
+                <p>Specialized stream education with focus on Science or Arts. Rigorous curriculum preparing students for national examinations and university entrance.</p>
+            </div>
+            <div class="program-card">
+                <h3>Senior Five & Six</h3>
+                <p>Advanced coursework for A-Level students. Comprehensive preparation for international and local examinations, with emphasis on research and independent learning.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Core Subjects</h2>
+        
+        <div class="subjects-section">
+            <h3 style="color: #001f3f; margin-bottom: 20px;">O-Level Subjects</h3>
+            <div class="subject-list">
+                <div class="subject-item">Mathematics</div>
+                <div class="subject-item">English Language</div>
+                <div class="subject-item">Biology</div>
+                <div class="subject-item">Chemistry</div>
+                <div class="subject-item">Physics</div>
+                <div class="subject-item">History</div>
+                <div class="subject-item">Geography</div>
+                <div class="subject-item">Literature in English</div>
+                <div class="subject-item">Social Studies</div>
+                <div class="subject-item">Religious Education</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Why Choose Us?</h2>
+        
+        <div class="features">
+            <div class="feature-box">
+                <h4>📚 Expert Faculty</h4>
+                <p>Highly qualified teachers with extensive experience and passion for education.</p>
+            </div>
+            <div class="feature-box">
+                <h4>🔬 Modern Facilities</h4>
+                <p>Well-equipped science labs, library, and computer centers for practical learning.</p>
+            </div>
+            <div class="feature-box">
+                <h4>🎯 Student Success</h4>
+                <p>Consistent excellent performance in national exams and university admissions.</p>
+            </div>
+            <div class="feature-box">
+                <h4>🌟 Holistic Development</h4>
+                <p>Balance between academics, sports, arts, and character development.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 St. Aloysius Senior Secondary School, Nabbingo. All rights reserved.</p>
+    </footer>
+
+    </body>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navbar = document.querySelector('.navbar');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                setActiveLink(link);
+            });
+        });
+        
+        function setActiveLink(element) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        window.addEventListener('load', () => {
+            const currentPage = window.location.pathname.split('/').pop() || 'academics.html';
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                if (link.href.includes(currentPage)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>

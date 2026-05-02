@@ -1,47 +1,482 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - St. Aloysius SSS</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8f9fa; }
+        
+        .navbar {
+            background: linear-gradient(135deg, #001f3f 0%, #003d66 100%);
+            padding: 15px 8%;
+            position: fixed;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 31, 63, 0.95);
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 8%;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.3);
+        }
+        
+        .logo { 
+            color: white; 
+            font-size: 28px; 
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 15px;
+            padding: 8px 0;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ccff, #0099cc);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::before { 
+            width: 100%; 
+        }
+        
+        .nav-links a:hover { 
+            color: #00ccff;
+            transform: translateY(-2px);
+        }
+        
+        .nav-links a.active {
+            color: #00ccff;
+            border-bottom: 3px solid #00ccff;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+        
+        .page-header {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(0,31,63,0.9), rgba(0,100,150,0.9)), url('pic/0b29ecd9f8ec9ef565a92d7172d1c020.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 8%;
+            text-align: center;
+        }
+        .page-header h1 { font-size: 3rem; margin-bottom: 10px; }
+        .page-header p { font-size: 1.3rem; color: #00ccff; }
+        
+        .content {
+            padding: 60px 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            color: #001f3f;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #00ccff;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 5px solid #00ccff;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .contact-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-card h3 {
+            color: #001f3f;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .contact-card a {
+            color: #00ccff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card a:hover {
+            color: #001f3f;
+        }
+        
+        .form-section {
+            background: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 60px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #001f3f;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #00ccff;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #001f3f, #003d66);
+            color: white;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #003d66, #001f3f);
+            transform: scale(1.05);
+        }
+        
+        footer {
+            background: #001f3f;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 12px 5%; }
+            .logo { font-size: 20px; }
+            .nav-links { 
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: rgba(0, 31, 63, 0.98);
+                padding: 20px;
+                gap: 15px;
+                border-bottom: 2px solid #00ccff;
+                z-index: 999;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links a { 
+                font-size: 16px;
+                padding: 12px 10px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+            .hamburger { display: flex; }
+            .page-header { padding: 50px 5%; }
+            .page-header h1 { font-size: 1.8rem; font-weight: bold; }
+            .page-header p { font-size: 1rem; }
+            .content { padding: 30px 5%; }
+            .section-title { 
+                font-size: 1.5rem; 
+                margin-bottom: 20px;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .contact-card {
+                padding: 25px;
+            }
+            .contact-card .icon {
+                font-size: 2.5rem;
+            }
+            .contact-card h3 {
+                font-size: 1.3rem;
+            }
+            .contact-card p {
+                font-size: 0.95rem;
+            }
+            .form-section { 
+                padding: 20px; 
+                background: #fff;
+            }
+            .form-group {
+                margin-bottom: 15px;
+            }
+            .form-group label {
+                font-size: 0.95rem;
+            }
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 12px;
+                font-size: 16px;
+                min-height: 44px;
+            }
+            .form-row { 
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .submit-btn {
+                padding: 14px 20px;
+                font-size: 0.95rem;
+                width: 100%;
+                min-height: 44px;
+                touch-action: manipulation;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="futuristic-header">
-    <img src="pic/LOGO.png" alt="School Logo" class="logo">
-    <h1 class="futuristic-title">Contact Us</h1>
-  </header>
-  <nav class="futuristic-nav">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="academics.html">Academics</a>
-    <a href="admissions.html">Admissions</a>
-    <a href="registration.html">Registration</a>
-    <a href="contact.html" class="active">Contact</a>
-  </nav>
-  <section class="hero">
-    <h2>We'd Love to Hear From You</h2>
-    <p>Contact us for inquiries, feedback, or support.</p>
-  </section>
-  <section class="futuristic-section">
-    <h2>Get in Touch</h2>
-    <p>We would love to hear from you! Use the form below to send us a message or reach out via the provided contact details.</p>
-    <form action="mailto:tretmax24@gmail.com" method="post" enctype="text/plain">
-      <label for="name">Your Name:</label>
-      <input type="text" id="name" name="name" placeholder="Enter your name" required>
 
-      <label for="email">Your Email:</label>
-      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    <nav class="navbar">
+        <div class="logo">St. Aloysius SSS</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="academics.html">Academics</a>
+            <a href="admissions.html">Admissions</a>
+            <a href="application.html">Apply</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
 
-      <label for="message">Your Message:</label>
-      <textarea id="message" name="message" rows="5" placeholder="Enter your message"></textarea>
+    <section class="page-header">
+        <h1>Contact Us</h1>
+        <p>We'd Love to Hear From You</p>
+    </section>
 
-      <button type="submit" class="cta-button">Send</button>
-    </form>
-  </section>
-  <footer class="futuristic-footer">
-    <p>© 2026 St. Aloysius SS Nabbingo. All rights reserved.</p>
-  </footer>
-</body>
-</html>
+    <section class="content">
+        <h2 class="section-title">Get in Touch</h2>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon">📍</div>
+                <h3>Location</h3>
+                <p>St. Aloysius Senior Secondary School<br>Nabbingo, Kampala<br>Uganda</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="icon">📞</div>
+                <h3>Phone</h3>
+                <p>Main Office: <a href="tel:+256414123456">+256 414 123 456</a><br>
+                   Admissions: <a href="tel:+256414654321">+256 414 654 321</a><br>
+                   Emergency: <a href="tel:+256700123456">+256 700 123 456</a></p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="icon">✉️</div>
+                <h3>Email</h3>
+                <p><a href="mailto:tretmax24@gmail.com">tretmax24@gmail.com</a></p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Send us a Message</h2>
+        
+        <div class="form-section">
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option>Select a category...</option>
+                        <option>Admissions Inquiry</option>
+                        <option>Academic Question</option>
+                        <option>General Inquiry</option>
+                        <option>Complaint/Feedback</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 St. Aloysius Senior Secondary School, Nabbingo. All rights reserved.</p>
+    </footer>
+
+    </body>
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const navbar = document.querySelector('.navbar');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                setActiveLink(link);
+            });
+        });
+        
+        function setActiveLink(element) {
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            element.classList.add('active');
+        }
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        window.addEventListener('load', () => {
+            const currentPage = window.location.pathname.split('/').pop() || 'contact.html';
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                if (link.href.includes(currentPage)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
